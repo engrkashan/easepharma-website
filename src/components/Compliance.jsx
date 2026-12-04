@@ -1,3 +1,5 @@
+'use client'
+
 import Qr from './Qr'
 import useInView from '../hooks/useInView'
 
@@ -15,22 +17,18 @@ const receiptLines = [
 
 const features = [
   {
-    icon: '🧾',
     title: 'FBR Tier-1 e-invoicing',
     body: 'Every receipt gets a USIN and FBR QR code on the thermal slip — fully compliant with Point of Sale Integration Rules 2020.',
   },
   {
-    icon: '📋',
     title: 'Controlled-drug register',
     body: "Doctor's PMDC number captured at dispensing. Digital register ready for DRAP inspection.",
   },
   {
-    icon: '🌡️',
     title: 'Cold-chain temperature log',
     body: 'Refrigerator temperature timestamped at intake and on receipt. Audit-ready for DRAP cold-chain compliance.',
   },
   {
-    icon: '☁️',
     title: 'Encrypted Google Drive backup',
     body: 'Nightly encrypted backup to your own Google Drive. You own the data.',
   },
@@ -97,7 +95,6 @@ export default function Compliance() {
                 className={`card-light fade-rise ${inView ? 'in' : ''}`}
                 style={{ animationDelay: `${i * 80}ms` }}
               >
-                <div style={{ fontSize: 22, marginBottom: 10 }} aria-hidden="true">{f.icon}</div>
                 <div style={{ fontSize: '15px', fontWeight: 700, color: '#1A012C', marginBottom: 6 }}>{f.title}</div>
                 <div style={{ fontSize: '13.5px', color: '#7a6886', lineHeight: 1.6 }}>{f.body}</div>
               </div>

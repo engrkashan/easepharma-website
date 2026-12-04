@@ -1,3 +1,5 @@
+'use client'
+
 import { plans, links } from '../content'
 import useInView from '../hooks/useInView'
 

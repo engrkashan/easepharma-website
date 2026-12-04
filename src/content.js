@@ -65,8 +65,8 @@ export const faqs = [
     a: 'Yes. The POS keeps billing offline and syncs automatically when connectivity returns. You will never lose a sale or a receipt.',
   },
   {
-    q: 'How does the free migration from Candela RMS work?',
-    a: 'Our team imports your stock list via a CSV upload. Columns are matched automatically. You review the preview and go live the same afternoon. Candela RMS, MediPharma, Focus, HDPOS, QuickPOS and Excel sheets are all supported.',
+    q: 'How does the free data migration work?',
+    a: 'Our team imports your stock list via a CSV or Excel upload. Columns, batch numbers, and expiry dates are matched automatically. You review the preview and go live the same afternoon.',
   },
   {
     q: 'How does FBR Tier-1 e-invoicing work?',

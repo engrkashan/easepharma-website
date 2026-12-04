@@ -1,3 +1,6 @@
+'use client'
+
+import Link from "next/link";
 import useInView from "../hooks/useInView";
 
 export default function Counter() {
@@ -48,6 +51,11 @@ export default function Counter() {
                 </li>
               ))}
             </ul>
+            <div style={{ marginTop: 28 }}>
+              <Link href="/features/keyboard-first-pos" className="btn btn-ghost">
+                See POS workflow →
+              </Link>
+            </div>
           </div>
 
           {/* Video demo */}
@@ -55,13 +63,10 @@ export default function Counter() {
             className={`fade-rise ${inView ? "in" : ""}`}
             style={{ animationDelay: "100ms" }}
           >
-            <div className="rounded-2xl border-4 border-white overflow-hidden shadow-2xl">
-              <video
-                src="/Keyboard-first billing.MOV"
-                autoPlay
-                muted
-                loop
-                playsInline
+            <div className="media-frame rounded-2xl border-4 border-white overflow-hidden shadow-2xl">
+              <img
+                src="/gifs/keyboard-billing.gif"
+                alt="Keyboard-first billing demo"
                 style={{ width: "100%", display: "block" }}
               />
             </div>

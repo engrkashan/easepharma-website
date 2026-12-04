@@ -1,7 +1,10 @@
+'use client'
+
+import Link from 'next/link'
 import useInView from '../hooks/useInView'
 
 const steps = [
-  { num: '01', title: 'Pick your current software', body: 'Candela RMS, MediPharma, Focus, Plus Point, HDPOS, QuickPOS, or plain Excel/CSV.' },
+  { num: '01', title: 'Export from your current software', body: 'Any legacy desktop pharmacy POS, SQL/CSV export, or plain Excel spreadsheet.' },
   { num: '02', title: 'Upload your stock report', body: 'Export any format — we accept the raw file as-is, no prior formatting required.' },
   { num: '03', title: 'Columns matched automatically', body: 'Our system maps medicine name, batch, expiry, quantity and price in seconds.' },
   { num: '04', title: 'Review before import', body: 'You see a preview of every row. Correct any mismatches before going live.' },
@@ -23,7 +26,7 @@ export default function Migration() {
               Five steps from your old software to live billing — no manual data entry, no downtime.
             </p>
           </div>
-          <a href="#demo" className="btn btn-primary" style={{ flexShrink: 0 }}>Request free migration</a>
+          <Link href="/contact" className="btn btn-primary" style={{ flexShrink: 0 }}>Request free migration</Link>
         </div>
 
         <div
@@ -52,7 +55,7 @@ export default function Migration() {
         {/* Sources */}
         <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 8, marginTop: 32 }}>
           <span style={{ fontSize: '13px', color: 'rgba(255,255,255,.3)', marginRight: 4 }}>Works with:</span>
-          {['Candela RMS', 'MediPharma', 'Focus', 'Plus Point', 'HDPOS', 'QuickPOS', 'Excel / CSV'].map(n => (
+          {['Legacy Desktop POS', 'SQL Backups', 'CSV Exports', 'Excel Sheets', 'Distributor Catalogs'].map(n => (
             <span key={n} style={{ borderRadius: 999, border: '1px solid rgba(255,255,255,.12)', padding: '4px 14px', fontSize: '12.5px', fontWeight: 600, color: 'rgba(255,255,255,.45)' }}>{n}</span>
           ))}
         </div>

@@ -1,3 +1,5 @@
+'use client'
+
 import { useState, useMemo } from "react";
 import { faqs, links } from "../content";
 import useInView from "../hooks/useInView";
@@ -18,31 +20,31 @@ function getCategoryAndIcon(q) {
     text.includes("hardware") ||
     text.includes("printer")
   ) {
-    return { category: "Offline & Hardware", icon: "🖨️" };
+    return { category: "Offline & Hardware" };
   }
   if (
     text.includes("fbr") ||
     text.includes("e-invoicing") ||
     text.includes("compliance")
   ) {
-    return { category: "FBR & Compliance", icon: "🧾" };
+    return { category: "FBR & Compliance" };
   }
   if (
-    text.includes("candela") ||
+    text.includes("legacy") ||
     text.includes("migration") ||
     text.includes("data") ||
     text.includes("backup")
   ) {
-    return { category: "Migration & Data", icon: "🔄" };
+    return { category: "Migration & Data" };
   }
   if (
     text.includes("payment") ||
     text.includes("cash") ||
     text.includes("billing")
   ) {
-    return { category: "Billing & Payments", icon: "💳" };
+    return { category: "Billing & Payments" };
   }
-  return { category: "General", icon: "✦" };
+  return { category: "General" };
 }
 
 export default function Faq() {
@@ -158,7 +160,7 @@ export default function Faq() {
 
             <p className="lede lede-light" style={{ marginTop: 16 }}>
               Everything you need to know about hardware compatibility, offline
-              billing, FBR Tier-1 e-invoicing, and seamless Candela data
+              billing, FBR Tier-1 e-invoicing, and seamless legacy data
               migration.
             </p>
 
@@ -194,7 +196,7 @@ export default function Faq() {
                   type="text"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="Search questions (e.g. offline, FBR, candela)..."
+                  placeholder="Search questions (e.g. offline, FBR, migration)..."
                   aria-label="Search frequently asked questions"
                   style={{
                     border: "none",
@@ -308,7 +310,7 @@ export default function Faq() {
                     boxShadow: "0 6px 20px -6px rgba(96,0,16,0.4)",
                   }}
                 >
-                  <span style={{ fontSize: "16px" }}>💬</span> Ask on WhatsApp
+                  Ask on WhatsApp
                 </a>
                 <a
                   href="#demo"
@@ -441,24 +443,6 @@ export default function Faq() {
                             gap: 14,
                           }}
                         >
-                          <span
-                            style={{
-                              width: 38,
-                              height: 38,
-                              borderRadius: 10,
-                              background: isOpen
-                                ? "rgba(96,0,16,0.08)"
-                                : "rgba(26,1,44,0.04)",
-                              color: isOpen ? "#600010" : "#7A6886",
-                              display: "grid",
-                              placeItems: "center",
-                              fontSize: "18px",
-                              flexShrink: 0,
-                              transition: "all 200ms ease",
-                            }}
-                          >
-                            {item.icon}
-                          </span>
                           <div>
                             <span
                               style={{
@@ -555,7 +539,6 @@ export default function Faq() {
                   textAlign: "center",
                 }}
               >
-                <div style={{ fontSize: "32px", marginBottom: 12 }}>🔍</div>
                 <div
                   style={{
                     fontSize: "17px",

@@ -1,3 +1,5 @@
+'use client'
+
 import useInView from "../hooks/useInView";
 
 const ledger = [
@@ -17,12 +19,10 @@ export default function Patients() {
     <section id="patients" className="section section-ice" ref={ref}>
       <div className="wrap">
         <div className="grid gap-12 lg:grid-cols-[1.25fr_0.9fr] lg:items-center">
-          <video
-            src="/khata.MOV"
-            autoPlay
-            loop
-            muted
-            className="rounded-2xl overflow-hidden shadow-2xl border border-[rgba(26,1,44,0.08)] bg-white"
+          <img
+            src="/gifs/khata.gif"
+            alt="Patient Khata ledger demo"
+            className="rounded-2xl overflow-hidden shadow-2xl border border-[rgba(26,1,44,0.08)] bg-white w-full block"
           />
 
           {/* Text */}

@@ -1,3 +1,5 @@
+'use client'
+
 import useInView from "../hooks/useInView";
 
 const hours = [
@@ -93,12 +95,10 @@ export default function Insights() {
               ))}
             </div>
           </div>
-          <video
-            src="/reporting.MOV"
-            autoPlay
-            loop
-            muted
-            className="rounded-2xl overflow-hidden shadow-2xl border border-[rgba(26,1,44,0.08)] bg-white"
+          <img
+            src="/gifs/reporting.gif"
+            alt="Pharmacy reporting and insights demo"
+            className="rounded-2xl overflow-hidden shadow-2xl border border-[rgba(26,1,44,0.08)] bg-white w-full block"
           />
         </div>
       </div>

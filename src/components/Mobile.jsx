@@ -1,10 +1,12 @@
+'use client'
+
 import useInView from '../hooks/useInView'
 
 const features = [
-  { icon: '📷', title: 'Camera barcode scanning', body: 'No scanner hardware needed. Point your phone at any barcode to add items.' },
-  { icon: '⚡', title: 'QR login — no password', body: 'Scan your personal QR, start billing instantly. No pins, no forgotten passwords.' },
-  { icon: '📴', title: 'Offline billing', body: 'Full POS works without internet. Bills queue locally and sync when connectivity returns.' },
-  { icon: '🔔', title: 'Expiry push alerts', body: '90, 60 and 30-day expiry reminders pushed straight to your phone.' },
+  { title: 'Camera barcode scanning', body: 'No scanner hardware needed. Point your phone at any barcode to add items.' },
+  { title: 'QR login — no password', body: 'Scan your personal QR, start billing instantly. No pins, no forgotten passwords.' },
+  { title: 'Offline billing', body: 'Full POS works without internet. Bills queue locally and sync when connectivity returns.' },
+  { title: 'Expiry push alerts', body: '90, 60 and 30-day expiry reminders pushed straight to your phone.' },
 ]
 
 export default function Mobile() {
@@ -46,12 +48,11 @@ export default function Mobile() {
                   <div style={{ marginTop: 10, fontSize: '11px', color: 'rgba(255,255,255,.35)' }}>No password needed</div>
                 </div>
                 {[
-                  { icon: '📷', label: 'Camera scan', sub: 'Point at any barcode' },
-                  { icon: '⏰', label: 'Expiry alert', sub: 'Risek 20mg · 8 days left', warn: true },
-                  { icon: '📴', label: 'Offline mode', sub: 'Billing active' },
+                  { label: 'Camera scan', sub: 'Point at any barcode' },
+                  { label: 'Expiry alert', sub: 'Risek 20mg · 8 days left', warn: true },
+                  { label: 'Offline mode', sub: 'Billing active' },
                 ].map(f => (
                   <div key={f.label} style={{ display: 'flex', alignItems: 'center', gap: 10, background: 'rgba(255,255,255,.06)', borderRadius: 12, padding: '10px 12px', marginBottom: 8 }}>
-                    <div style={{ width: 32, height: 32, borderRadius: 9, background: f.warn ? '#fef3c7' : '#600010', display: 'grid', placeItems: 'center', fontSize: 15, flexShrink: 0 }}>{f.icon}</div>
                     <div>
                       <div style={{ fontSize: '12px', fontWeight: 700, color: '#fff' }}>{f.label}</div>
                       <div style={{ fontSize: '10.5px', color: f.warn ? '#f97316' : 'rgba(255,255,255,.45)' }}>{f.sub}</div>
@@ -60,7 +61,7 @@ export default function Mobile() {
                 ))}
               </div>
             </div> */}
-            <div className="rounded-2xl overflow-hidden shadow-2xl border border-[rgba(26,1,44,0.08)] bg-white w-full max-w-[560px]">
+            <div className="media-frame rounded-2xl overflow-hidden shadow-2xl border border-[rgba(26,1,44,0.08)] bg-white w-full max-w-[560px]">
               <img src="/screenshots/mobile-app.png" alt="Mobile" style={{ width: '100%', display: 'block' }} />
             </div>
           </div>
@@ -76,8 +77,7 @@ export default function Mobile() {
             </p>
             <ul style={{ marginTop: 32, listStyle: 'none', padding: 0, display: 'flex', flexDirection: 'column', gap: 20 }}>
               {features.map(f => (
-                <li key={f.title} style={{ display: 'flex', alignItems: 'flex-start', gap: 16 }}>
-                  <span style={{ width: 44, height: 44, borderRadius: 12, background: 'rgba(96,0,16,.08)', display: 'grid', placeItems: 'center', fontSize: 20, flexShrink: 0 }}>{f.icon}</span>
+                <li key={f.title} style={{ display: 'flex', alignItems: 'flex-start', gap: 12 }}>
                   <div>
                     <div style={{ fontSize: '15px', fontWeight: 700, color: '#1A012C', marginBottom: 3 }}>{f.title}</div>
                     <div style={{ fontSize: '14px', color: '#7a6886', lineHeight: 1.6 }}>{f.body}</div>

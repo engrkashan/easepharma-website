@@ -1,5 +1,7 @@
+'use client'
+
+import Link from 'next/link'
 import useInView from '../hooks/useInView'
-import { Capsule3D, MoleculeLattice } from './FuturisticObjects'
 
 const chat = [
   { role: 'user', text: 'What should I order this week?' },
@@ -24,27 +26,7 @@ export default function Zento() {
       ref={ref}
       style={{ position: 'relative', overflow: 'hidden' }}
     >
-      {/* Glow orbs & futuristic mesh */}
       <div style={{ position: 'absolute', top: '-100px', left: '50%', transform: 'translateX(-50%)', width: 680, height: 450, borderRadius: '50%', background: 'radial-gradient(ellipse, rgba(96,0,16,.45) 0%, rgba(26,1,44,.5) 50%, transparent 70%)', filter: 'blur(70px)', pointerEvents: 'none' }} aria-hidden="true" />
-      <div style={{ position: 'absolute', bottom: '-80px', right: '-60px', width: 400, height: 400, borderRadius: '50%', background: 'radial-gradient(ellipse, rgba(122,19,37,.35) 0%, transparent 70%)', filter: 'blur(60px)', pointerEvents: 'none' }} aria-hidden="true" />
-
-      {/* Floating 3D Capsule object in Zento */}
-      <div
-        className="hidden lg:block absolute -top-6 right-10 pointer-events-none z-10"
-        aria-hidden="true"
-      >
-        <div className="animate-capsule-float-2">
-          <Capsule3D size={52} tilt={-28} />
-        </div>
-      </div>
-
-      {/* Floating Rotating Molecule Lattice in Zento */}
-      <div
-        className="hidden xl:block absolute bottom-8 left-8 pointer-events-none z-0 opacity-40"
-        aria-hidden="true"
-      >
-        <MoleculeLattice size={140} />
-      </div>
 
       <div className="wrap" style={{ position: 'relative', zIndex: 1 }}>
         <div className="grid gap-12 lg:grid-cols-[0.82fr_1.45fr] lg:items-center">
@@ -62,17 +44,22 @@ export default function Zento() {
             </p>
             <ul style={{ marginTop: 32, listStyle: 'none', padding: 0, display: 'flex', flexDirection: 'column', gap: 14 }}>
               {[
-                'Answers stock and order questions in Urdu or English',
-                'Drafts purchase orders from sales-speed predictions',
+                'Answers stock, salt-substitute, and order questions in Urdu or English',
+                'Drafts supplier purchase orders from real sales velocity',
                 'Autopilot: watches expiry and reorder levels 24/7',
-                'Creates supplier return documents automatically',
+                'Creates distributor return documents automatically',
               ].map(t => (
                 <li key={t} style={{ display: 'flex', alignItems: 'flex-start', gap: 12 }}>
                   <span style={{ color: '#f87171', fontWeight: 900, marginTop: 1, flexShrink: 0 }}>✦</span>
-                  <span style={{ fontSize: '15px', color: 'rgba(255,255,255,.70)' }}>{t}</span>
+                  <span style={{ fontSize: '15px', color: 'rgba(255,255,255,.75)' }}>{t}</span>
                 </li>
               ))}
             </ul>
+            <div style={{ marginTop: 28 }}>
+              <Link href="/features/zento-ai-copilot" className="btn btn-ghost-white">
+                Explore Zento AI →
+              </Link>
+            </div>
           </div>
 
           {/* Chat mockup */}
@@ -139,8 +126,8 @@ export default function Zento() {
                 </div>
               </div>
             </div> */}
-            <div className="rounded-2xl overflow-hidden shadow-2xl border border-white/10 bg-[#1A012C]">
-              <video src="/zento.MOV" autoPlay loop muted playsInline style={{ width: '100%', display: 'block' }} />
+            <div className="media-frame rounded-2xl overflow-hidden shadow-2xl border border-white/10 bg-[#1A012C]">
+              <img src="/gifs/zento.gif" alt="Zento AI pharmacy assistant demo" style={{ width: '100%', display: 'block' }} />
             </div>
           </div>
         </div>

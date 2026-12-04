@@ -1,7 +1,10 @@
+'use client'
+
 // hooks/useInView.js — intersection-observer based reveal
 import { useEffect, useRef, useState } from 'react'
 
 export function prefersReducedMotion() {
+  if (typeof window === 'undefined') return false
   return window.matchMedia('(prefers-reduced-motion: reduce)').matches
 }
 

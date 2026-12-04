@@ -1,3 +1,5 @@
+'use client'
+
 import useInView from "../hooks/useInView";
 
 const batches = [
@@ -96,12 +98,10 @@ export default function Stock() {
                 </div>
               </div>
             </div> */}
-            <video
-              src="/expiry.MOV"
-              autoPlay
-              loop
-              muted
-              className="rounded-2xl overflow-hidden shadow-2xl border border-[rgba(26,1,44,0.08)] bg-white"
+            <img
+              src="/gifs/expiry.gif"
+              alt="FEFO stock and expiry control demo"
+              className="rounded-2xl overflow-hidden shadow-2xl border border-[rgba(26,1,44,0.08)] bg-white w-full block"
             />
           </div>
 

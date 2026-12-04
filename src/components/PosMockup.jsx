@@ -1,4 +1,6 @@
-import { useEffect, useMemo, useState } from 'react'
+'use client'
+
+import { useEffect, useState } from 'react'
 import Qr from './Qr'
 import { prefersReducedMotion } from '../hooks/useInView'
 
@@ -28,12 +30,13 @@ const STEPS = [
 const fmt = n => 'Rs\u00a0' + n.toLocaleString('en-PK')
 
 function useScript() {
-  const reduced = useMemo(prefersReducedMotion, [])
-  const final = { query: '', lines: [0, 1, 2], strip: true, pay: true, receipt: true, scanKey: 0 }
-  const [s, setS] = useState(reduced ? final : { query: '', lines: [], strip: false, pay: false, receipt: false, scanKey: 0 })
+  const [s, setS] = useState({ query: '', lines: [], strip: false, pay: false, receipt: false, scanKey: 0 })
 
   useEffect(() => {
-    if (reduced) return
+    if (prefersReducedMotion()) {
+      setS({ query: '', lines: [0, 1, 2], strip: true, pay: true, receipt: true, scanKey: 0 })
+      return
+    }
     let timers = []
     const run = () => {
       timers.forEach(clearTimeout); timers = []
@@ -56,7 +59,7 @@ function useScript() {
     const onVis = () => { if (document.hidden) timers.forEach(clearTimeout); else run() }
     document.addEventListener('visibilitychange', onVis)
     return () => { timers.forEach(clearTimeout); document.removeEventListener('visibilitychange', onVis) }
-  }, [reduced])
+  }, [])
   return s
 }
 
